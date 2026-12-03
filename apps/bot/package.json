@@ -1,0 +1,19 @@
+{
+  "name": "@mochi/bot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@abdullah2993/ytdlp-nodejs": "^0.1.0",
+    "@discordjs/voice": "^0.19.2",
+    "@mochi/db": "1.0.0",
+    "@mochi/shared": "1.0.0",
+    "chess.js": "^1.0.0",
+    "discord.js": "^14.17.3",
+    "dotenv": "^16.4.7",
+    "gifenc": "^1.0.3",
+    "libsodium-wrappers": "^0.8.4",
+    "opusscript": "^0.0.8",
+    "sharp": "^0.35.6"
+  }
+}

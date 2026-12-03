@@ -1,0 +1,14 @@
+{
+  "name": "@mochi/api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@mochi/db": "1.0.0",
+    "@mochi/shared": "1.0.0",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "zod": "^4.6.7"
+  }
+}

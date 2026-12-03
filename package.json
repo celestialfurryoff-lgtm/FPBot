@@ -1,0 +1,41 @@
+{
+  "name": "mochi-discord-bot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Mochi — bot Discord furry avec dashboard web (patpat, jeux, annonces)",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,bot,web -c magenta,cyan,yellow \"npm:dev:api\" \"npm:dev:bot\" \"npm:dev:web\"",
+    "dev:api": "tsx watch apps/api/src/index.ts",
+    "dev:bot": "node scripts/bot-runner.mjs --dev",
+    "dev:web": "vite --config apps/web/vite.config.ts",
+    "build": "node scripts/build.mjs",
+    "build:web": "vite build --config apps/web/vite.config.ts",
+    "start": "concurrently -n api,bot -c magenta,cyan \"npm:start:api\" \"npm:start:bot\"",
+    "start:api": "node apps/api/dist/index.cjs",
+    "start:bot": "node scripts/bot-runner.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "db:migrate": "tsx packages/db/src/migrate.ts",
+    "patpat:preview": "tsx scripts/patpat-preview.ts"
+  },
+  "dependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "devDependencies": {
+    "@types/cookie-parser": "^1.4.8",
+    "@types/express": "^4.17.21",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "esbuild": "^0.24.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3"
+  }
+}

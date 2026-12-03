@@ -1,0 +1,21 @@
+/** Mots français de cinq lettres, sans accents, utilisés par le Mot mystère. */
+export const FIVE_LETTER_WORDS = [
+  "ARBRE", "AVION", "BALAI", "BANJO", "BISON", "BLANC", "BOCAL", "BRAVE", "BRUME", "CABAN",
+  "CACAO", "CADRE", "CANAL", "CANOE", "CARTE", "CAUSE", "CHANT", "CHAUD", "CHIEN", "CHOSE",
+  "CLAIR", "CLOWN", "COEUR", "COLLE", "CORPS", "COUDE", "COURS", "CRANE", "CRIER", "CROIX",
+  "CUIRE", "DANSE", "DEBUT", "DELTA", "DENTS", "DOIGT", "DROIT", "ECOLE", "ECRAN", "EFFET",
+  "ENTRE", "EPICE", "ESSAI", "FABLE", "FARCE", "FEMME", "FERME", "FILLE", "FLEUR", "FOIRE",
+  "FORET", "FORME", "FOULE", "FRERE", "FRUIT", "FUMEE", "GARDE", "GLOBE", "GRAIN", "GRAND",
+  "GUEPE", "GUIDE", "HABIT", "HERBE", "HEURE", "HOTEL", "HUILE", "IMAGE", "JAMBE", "JAUNE",
+  "JOUER", "LAINE", "LAMPE", "LAPIN", "LARME", "LEVER", "LIGNE", "LIVRE", "LUNDI", "MAGIE",
+  "MAINS", "MAMAN", "MARIN", "MONDE", "NEIGE", "NOEUD", "NUAGE", "OCEAN", "OMEGA", "ORAGE",
+  "PARIS", "PARLE", "PATTE", "PENSE", "PETIT", "PHARE", "PIANO", "PIECE", "PLAGE", "PLAIE",
+  "PLUIE", "POIRE", "POMME", "PORTE", "POSTE", "PRUNE", "QUART", "QUEUE", "RADIO", "RAYON",
+  "REINE", "REPAS", "RICHE", "ROBOT", "ROUGE", "ROUTE", "RUBAN", "SABLE", "SALON", "SAPIN",
+  "SAUCE", "SAVON", "SCENE", "SELLE", "SIROP", "SOEUR", "SOUPE", "SPORT", "STADE", "STYLO",
+  "SUCRE", "TABLE", "TACHE", "TAPIS", "TARTE", "TAUPE", "TEMPS", "TERRE", "TIGRE", "TOILE",
+  "TRAIN", "TRIBU", "TUILE", "VACHE", "VAGUE", "VERRE", "VESTE", "VIGNE", "VILLE", "VITRE",
+  "VOILE", "ZEBRE",
+] as const;
+
+export const WORD_SET = new Set<string>(FIVE_LETTER_WORDS);
