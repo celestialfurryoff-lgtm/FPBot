@@ -188,6 +188,14 @@ setInterval(() => {
   }
 }, 60 * 60 * 1000).unref();
 
-app.listen(env.port, env.host, () => {
-  console.log(`[api] http://${env.host}:${env.port} — dashboard : ${env.webOrigin}`);
-});
+/**
+ * Sur Vercel, la fonction est invoquée par la plateforme : pas de serveur à ouvrir.
+ * En local et en auto-hébergement, on garde l'écoute HTTP classique.
+ */
+if (!process.env.VERCEL) {
+  app.listen(env.port, env.host, () => {
+    console.log(`[api] http://${env.host}:${env.port} — dashboard : ${env.webOrigin}`);
+  });
+}
+
+export default app;

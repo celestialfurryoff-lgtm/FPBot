@@ -14,7 +14,7 @@ async function request(
   init: RequestInit = {},
   timeoutMs = 6000,
 ): Promise<Response> {
-  return fetch(`http://127.0.0.1:${env.internalPort}${path}`, {
+  return fetch(`${env.botUrl}${path}`, {
     ...init,
     headers: {
       "x-internal-token": env.internalToken,

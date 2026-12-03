@@ -124,6 +124,7 @@ Copie `.env.example` vers `.env` et complète :
 | `SESSION_SECRET` | Chaîne aléatoire longue, utilisée pour signer le state OAuth. |
 | `INTERNAL_TOKEN` | Jeton partagé bot ↔ API, sur la boucle locale uniquement. |
 | `INTERNAL_PORT` | Port du serveur interne du bot (défaut `3002`). |
+| `BOT_INTERNAL_URL` | *Optionnel.* Base URL du serveur interne du bot (défaut `http://127.0.0.1:$INTERNAL_PORT`) — à renseigner si l'API tourne ailleurs que sur la machine du bot. |
 | `BOT_NAME` | Nom affiché dans les embeds et messages du bot. |
 | `DASHBOARD_URL` | URL utilisée par le bouton « Ouvrir le dashboard » de la commande `/aide`. |
 | `YTDLP_PATH` | *Optionnel.* Chemin du binaire yt-dlp. Par défaut `data/bin/yt-dlp(.exe)` s'il existe, sinon le `PATH`. |
@@ -280,17 +281,14 @@ npm start
 - N'expose **jamais** `INTERNAL_PORT` (3002) sur Internet : il doit rester sur `127.0.0.1`.
 - Les commandes sont enregistrées sur le serveur configuré au démarrage ; pas de propagation globale à attendre.
 
-### Héberger le dashboard sur Vercel
+### Héberger sur Vercel
 
-Seul le dashboard (`apps/web`) peut partir sur Vercel : c'est un site statique. Le bot et l'API doivent rester sur une machine allumée en permanence (SQLite sur disque, serveur interne du bot en boucle locale) — Vercel ne peut héberger ni l'un ni l'autre.
+Le déploiement actif est **web seul** : le dashboard statique sur Vercel, l'API et le bot sur ta machine derrière un tunnel HTTPS.
+
+`vercel.json` (racine) déclare un unique [service](https://vercel.com/docs/services) `web` : racine `apps/web`, build `npm run build:web` → `apps/web/dist`, fallback SPA vers `index.html`.
 
 1. Expose l'API en HTTPS (Cloudflare Tunnel, ngrok…) : `PUBLIC_URL=https://api.exemple.dev`.
-2. Sur Vercel, importe le dépôt (racine du monorepo) et ajoute la variable d'environnement :
-
-   | Variable | Valeur |
-   | --- | --- |
-   | `VITE_API_URL` | URL publique de l'API, ex. `https://api.exemple.dev` |
-
+2. Sur Vercel, ajoute `VITE_API_URL=https://api.exemple.dev` (relue au build : redéploie si elle change).
 3. Côté serveur, dans `.env` :
 
    ```bash
@@ -302,7 +300,25 @@ Seul le dashboard (`apps/web`) peut partir sur Vercel : c'est un site statique. 
    Ajoute cette URL de redirection dans le portail Discord, puis redémarre l'API.
 4. Ouvre le site Vercel et connecte-toi depuis « Se connecter avec Discord ».
 
-`vercel.json` (racine) lance `npm run build:web` → `apps/web/dist`, avec réécriture SPA vers `index.html`. Le dashboard appelle `${VITE_API_URL}/api/…` ; quand site et API sont sur deux domaines, l'API passe automatiquement les cookies en `SameSite=None; Secure` et autorise le CORS uniquement pour `WEB_ORIGIN` et `PUBLIC_URL`.
+Le dashboard appelle `${VITE_API_URL}/api/…` ; site et API étant sur deux domaines, l'API passe automatiquement les cookies en `SameSite=None; Secure` et n'autorise le CORS que pour `WEB_ORIGIN` et `PUBLIC_URL`.
+
+#### Si un jour l'API est portable sur Vercel
+
+Le service `api` est déjà prêt côté code : bundle autonome `node scripts/build-api.mjs` → `apps/api/dist/server.mjs`, écoute coupée quand `VERCEL=1`, et `BOT_INTERNAL_URL` pour joindre le bot. Pour l'activer, ajoute dans `services` :
+
+```json
+"api": {
+  "root": "apps/api",
+  "framework": "express",
+  "installCommand": "cd ../.. && npm ci",
+  "buildCommand": "cd ../.. && node scripts/build-api.mjs",
+  "entrypoint": "dist/server.mjs"
+}
+```
+
+puis, **avant** la règle `/(.*)`, une rewrite `{ "source": "/api/(.*)", "destination": { "service": "api" } }`. Un service reçoit le chemin d'origine (`/api/me` reste `/api/me`), donc aucune route Express à réécrire, et aucun binding n'est nécessaire : le front est statique et le bot n'est pas un service Vercel.
+
+Blocages restants pour l'API en hébergé : `packages/db` écrit dans un fichier SQLite (le disque d'une fonction est éphémère et non partagé) et le bot n'est joignable qu'à travers `BOT_INTERNAL_URL`. En local, `vercel dev` lance les services ensemble ; `npm run dev` reste le mode habituel.
 
 ---
 

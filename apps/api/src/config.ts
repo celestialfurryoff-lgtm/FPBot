@@ -13,6 +13,8 @@ export interface ApiEnv {
   sessionSecret: string;
   internalToken: string;
   internalPort: number;
+  /** Base URL du serveur interne du bot (boucle locale, ou tunnel si l'API est hébergée). */
+  botUrl: string;
   production: boolean;
 }
 
@@ -51,6 +53,7 @@ export function loadApiEnv(): ApiEnv {
   }
   const publicUrl = optional("PUBLIC_URL", "http://localhost:3001").replace(/\/$/, "");
   const webOrigin = optional("WEB_ORIGIN", "http://localhost:5173").replace(/\/$/, "");
+  const internalPort = portFrom("INTERNAL_PORT", 3002);
   return {
     port: portFrom("PORT", 3001),
     host: optional("HOST", "127.0.0.1"),
@@ -63,7 +66,8 @@ export function loadApiEnv(): ApiEnv {
     databasePath: optional("DATABASE_PATH", "./data/mochi.db"),
     sessionSecret: required("SESSION_SECRET"),
     internalToken: required("INTERNAL_TOKEN"),
-    internalPort: portFrom("INTERNAL_PORT", 3002),
+    internalPort,
+    botUrl: optional("BOT_INTERNAL_URL", `http://127.0.0.1:${internalPort}`).replace(/\/$/, ""),
     production: process.env.NODE_ENV === "production",
   };
 }
